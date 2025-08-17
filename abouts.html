@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Deluxe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pizza-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .special-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #f59e0b;
+            transition: width .3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header -->
+    <header class="bg-black text-yellow-400 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-pizza-slice text-3xl"></i>
+                <h1 class="text-2xl font-bold">PIZZA DELUXE</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="./index.html" class="nav-link text-white hover:text-yellow-400 transition">Accueil</a>
+                <a href="./menu.html" class="nav-link text-white hover:text-yellow-400 transition">Menu</a>
+                <a href="./abouts.html" class="nav-link text-white hover:text-yellow-400 transition">À propos</a>
+                <a href="contact.html" class="nav-link text-white hover:text-yellow-400 transition">Contact</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <button class="bg-yellow-400 text-black px-4 py-2 rounded-full font-bold hover:bg-yellow-500 transition">
+                    Commander
+                </button>
+                <button class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        <span class="text-yellow-400">NOTRE</span> HISTOIRE
+                    </h2>
+                    <p class="text-gray-300 mb-6">
+                        Fondée en 2010, Pizza Deluxe est née de la passion pour la cuisine italienne authentique. Notre maître pizzaiolo, formé à Naples, apporte plus de 20 ans d'expérience dans l'art de la pizza.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        Nous sélectionnons rigoureusement nos ingrédients : farine italienne de qualité supérieure, tomates San Marzano, mozzarella di bufala et charcuterie artisanale.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Pâte fraîche maison</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Four à bois traditionnel</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Ingrédients premium</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Service rapide</span>
+                        </div>
+                    </div>
+                    <button class="bg-yellow-400 text-black px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition">
+                        En savoir plus
+                    </button>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <img src="./assets/pizza-1.avif" 
+                             alt="Pizzaiolo préparant une pizza" 
+                             class="rounded-lg w-full h-auto max-w-lg shadow-xl border-4 border-yellow-400">
+                        <div class="absolute -bottom-6 -left-6 bg-yellow-400 text-black px-6 py-3 rounded-lg shadow-lg">
+                            <div class="text-3xl font-bold">12+</div>
+                            <div class="text-sm">ans d'expérience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Mission Section -->
+<section id="mission" class="my-28 py-16 bg-black text-white">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10 order-2 md:order-1">
+                <div class="relative">
+                    <img src="./assets/pizza-1.avif" 
+                         alt="Équipe Pizza Deluxe travaillant ensemble" 
+                         class="rounded-lg w-full h-auto max-w-lg shadow-xl border-4 border-yellow-400">
+                    <div class="absolute -bottom-6 -right-6 bg-yellow-400 text-black px-6 py-3 rounded-lg shadow-lg">
+                        <div class="text-3xl font-bold">50+</div>
+                        <div class="text-sm">clients satisfaits quotidiennement</div>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 order-1 md:order-2">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    <span class="text-yellow-400">NOTRE</span> MISSION
+                </h2>
+                <p class="text-gray-300 mb-6">
+                    Chez Pizza Deluxe, nous nous engageons à offrir une expérience culinaire exceptionnelle qui célèbre les traditions italiennes tout en innovant pour satisfaire les palais modernes.
+                </p>
+                <p class="text-gray-300 mb-6">
+                    Notre mission va au-delà de la simple préparation de pizzas - nous créons des moments de bonheur partagés autour de repas de qualité.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-heart text-yellow-400 mr-2"></i>
+                        <span>Passion authentique</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-leaf text-yellow-400 mr-2"></i>
+                        <span>Ingrédients durables</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-users text-yellow-400 mr-2"></i>
+                        <span>Service personnalisé</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-star text-yellow-400 mr-2"></i>
+                        <span>Excellence constante</span>
+                    </div>
+                </div>
+                <button class="bg-yellow-400 text-black px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition">
+                    Découvrir notre menu
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ------------ -->
+ <!-- Quality Section -->
+<section id="quality" class="my-28 py-16 bg-black text-white">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    <span class="text-yellow-400">NOTRE</span> ENGAGEMENT
+                </h2>
+                <p class="text-gray-300 mb-6">
+                    Chez Pizza Deluxe, chaque pizza est une œuvre d'art préparée avec des ingrédients d'exception et un savoir-faire artisanal. Nous nous engageons à respecter les normes les plus strictes.
+                </p>
+                <div class="space-y-4 mb-6">
+                    <div class="flex items-start">
+                        <i class="fas fa-award text-yellow-400 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-bold text-lg">Certification d'Authenticité</h4>
+                            <p class="text-gray-300">Nos recettes sont certifiées par l'Associazione Verace Pizza Napoletana.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-seedling text-yellow-400 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-bold text-lg">Produits Locaux</h4>
+                            <p class="text-gray-300">70% de nos ingrédients proviennent de producteurs locaux sélectionnés.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-recycle text-yellow-400 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-bold text-lg">Emballages Écologiques</h4>
+                            <p class="text-gray-300">Nous utilisons des emballages 100% biodégradables pour préserver l'environnement.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="bg-yellow-400 text-black px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition">
+                    Nos certifications
+                </button>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <img src="./assets/pizza-4.avif" 
+                         alt="Ingrédients frais pour pizza" 
+                         class="rounded-lg w-full h-auto max-w-lg shadow-xl border-4 border-yellow-400">
+                    <div class="absolute -bottom-6 -left-6 bg-yellow-400 text-black px-6 py-3 rounded-lg shadow-lg">
+                        <div class="text-3xl font-bold">100%</div>
+                        <div class="text-sm">ingrédients frais</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ------------ -->
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-pizza-slice text-yellow-400 text-2xl"></i>
+                        <h3 class="text-xl font-bold text-white">PIZZA DELUXE</h3>
+                    </div>
+                    <p class="mb-4 max-w-xs">
+                        Des pizzas artisanales préparées avec passion et des ingrédients de qualité supérieure.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-tripadvisor"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Liens rapides</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="hover:text-yellow-400 transition">Accueil</a></li>
+                            <li><a href="#menu" class="hover:text-yellow-400 transition">Menu</a></li>
+                            <li><a href="#about" class="hover:text-yellow-400 transition">À propos</a></li>
+                            <li><a href="#contact" class="hover:text-yellow-400 transition">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Pizzas</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="hover:text-yellow-400 transition">Margherita</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Pepperoni</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Végétarienne</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Quattro Formaggi</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Informations</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="hover:text-yellow-400 transition">FAQ</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Livraison</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Paiement</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>&copy; 2025 Pizza Deluxe. Github:RedaZAL</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="secript.js"> </script>
+</body>
+</html>

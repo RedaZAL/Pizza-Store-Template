@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Deluxe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pizza-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .special-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #f59e0b;
+            transition: width .3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header -->
+    <header class="bg-black text-yellow-400 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-pizza-slice text-3xl"></i>
+                <h1 class="text-2xl font-bold">PIZZA DELUXE</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-yellow-400 transition">Accueil</a>
+                <a href="./menu.html" class="nav-link text-white hover:text-yellow-400 transition">Menu</a>
+                <a href="./abouts.html" class="nav-link text-white hover:text-yellow-400 transition">À propos</a>
+                <a href="./contact.html" class="nav-link text-white hover:text-yellow-400 transition">Contact</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <button class="bg-yellow-400 text-black px-4 py-2 rounded-full font-bold hover:bg-yellow-500 transition">
+                    Commander
+                </button>
+                <button class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-black text-white py-20">
+        <div class="absolute inset-0 bg-black opacity-70"></div>
+        <div class="container mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                    <span class="text-yellow-400">DÉCOUVREZ</span> NOS PIZZAS ARTISANALES
+                </h2>
+                <p class="text-lg mb-8 text-gray-300">
+                    Des ingrédients frais, une pâte maison et un savoir-faire traditionnel pour des pizzas exceptionnelles.
+                </p>
+                <div class="flex space-x-4">
+                    <button class="bg-yellow-400 text-black px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition">
+                        Voir le menu
+                    </button>
+                    <button class="border-2 border-yellow-400 text-yellow-400 px-6 py-3 rounded-full font-bold hover:bg-yellow-400 hover:text-black transition">
+                        Nous contacter
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="./assets/pizza-1.avif" 
+                     alt="Pizza délicieuse" 
+                     class="rounded-full w-80 h-80 md:w-96 md:h-96 object-cover border-4 border-yellow-400 shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Pizza Types Section -->
+    <section id="menu" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">NOS TYPES DE PIZZAS</h2>
+                <div class="w-20 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Découvrez notre sélection variée de pizzas préparées avec amour et des ingrédients de qualité supérieure.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Pizza 1 -->
+                <div class="pizza-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="./assets/pizza-2.avif" 
+                             alt="Pizza Margherita" 
+                             class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm special-badge">
+                            BESTSELLER
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Margherita Classique</h3>
+                            <span class="bg-black text-yellow-400 px-3 py-1 rounded-full text-sm font-bold">12.99€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Sauce tomate, mozzarella fraîche, basilic et huile d'olive. La simplicité à l'état pur.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <button class="bg-black text-yellow-400 px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pizza 2 -->
+                <div class="pizza-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="./assets/pizza-3.avif" 
+                             alt="Pizza Pepperoni" 
+                             class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Pepperoni Spicy</h3>
+                            <span class="bg-black text-yellow-400 px-3 py-1 rounded-full text-sm font-bold">14.99€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Sauce tomate, mozzarella, pepperoni épicé et origan. Pour les amateurs de sensations fortes.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <button class="bg-black text-yellow-400 px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pizza 3 -->
+                <div class="pizza-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="./assets/pizza-4.avif" 
+                             alt="Pizza Végétarienne" 
+                             class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full font-bold text-sm">
+                            VÉGÉTARIEN
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Garden Delight</h3>
+                            <span class="bg-black text-yellow-400 px-3 py-1 rounded-full text-sm font-bold">13.99€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Sauce tomate, mozzarella, poivrons, champignons, oignons et olives. Fraîcheur garantie.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <button class="bg-black text-yellow-400 px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pizza 4 -->
+                <div class="pizza-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="./assets/pizza-1.avif" 
+                             alt="Pizza Quattro Formaggi" 
+                             class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Quattro Formaggi</h3>
+                            <span class="bg-black text-yellow-400 px-3 py-1 rounded-full text-sm font-bold">15.99€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Crème fraîche, mozzarella, gorgonzola, parmesan et chèvre. Un festival de fromages italiens.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <button class="bg-black text-yellow-400 px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pizza 5 -->
+                <div class="pizza-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="./assets/pizza-5.avif" 
+                             alt="Pizza Hawaïenne" 
+                             class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full font-bold text-sm">
+                            NOUVEAUTÉ
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Tropical Hawaï</h3>
+                            <span class="bg-black text-yellow-400 px-3 py-1 rounded-full text-sm font-bold">14.49€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Sauce tomate, mozzarella, jambon et ananas frais. Un voyage gustatif sous les tropiques.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <button class="bg-black text-yellow-400 px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pizza 6 -->
+                <div class="pizza-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="./assets/pizza-5.avif" 
+                             alt="Pizza Diavola" 
+                             class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">
+                            ÉPICÉ
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Diavola Inferno</h3>
+                            <span class="bg-black text-yellow-400 px-3 py-1 rounded-full text-sm font-bold">15.49€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Sauce tomate piquante, mozzarella, chorizo, piments et oignons rouges. Attention, très chaud!
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <button class="bg-black text-yellow-400 px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-yellow-400 text-black px-8 py-3 rounded-full font-bold hover:bg-yellow-500 transition">
+                    Voir tout le menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        <span class="text-yellow-400">NOTRE</span> HISTOIRE
+                    </h2>
+                    <p class="text-gray-300 mb-6">
+                        Fondée en 2010, Pizza Deluxe est née de la passion pour la cuisine italienne authentique. Notre maître pizzaiolo, formé à Naples, apporte plus de 20 ans d'expérience dans l'art de la pizza.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        Nous sélectionnons rigoureusement nos ingrédients : farine italienne de qualité supérieure, tomates San Marzano, mozzarella di bufala et charcuterie artisanale.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Pâte fraîche maison</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Four à bois traditionnel</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Ingrédients premium</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                            <span>Service rapide</span>
+                        </div>
+                    </div>
+                    <a href="./abouts.html" class="bg-yellow-400 text-black px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition">
+                        En savoir plus
+                    </a>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <img src="./assets/pizza-1.avif" 
+                             alt="Pizzaiolo préparant une pizza" 
+                             class="rounded-lg w-full h-auto max-w-lg shadow-xl border-4 border-yellow-400">
+                        <div class="absolute -bottom-6 -left-6 bg-yellow-400 text-black px-6 py-3 rounded-lg shadow-lg">
+                            <div class="text-3xl font-bold">12+</div>
+                            <div class="text-sm">ans d'expérience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">CE QUE DISENT NOS CLIENTS</h2>
+                <div class="w-20 h-1 bg-yellow-400 mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="flex space-x-1 text-yellow-400 mr-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="text-gray-500 text-sm">12/06/2023</div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        "La meilleure pizza que j'ai mangée de ma vie ! La pâte est parfaitement croustillante et les ingrédients sont d'une fraîcheur incroyable. Je recommande la Margherita Classique."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="./assets/user.jpeg" 
+                             alt="Client" 
+                             class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-bold">Sophie Martin</h4>
+                            <p class="text-gray-500 text-sm">Client régulier</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="flex space-x-1 text-yellow-400 mr-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="text-gray-500 text-sm">28/05/2023</div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        "Service rapide et pizza délicieuse. La Diavola Inferno est vraiment épicée comme promis ! Parfait pour ceux qui aiment les sensations fortes. À refaire !"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="./assets/user.jpeg" 
+                             alt="Client" 
+                             class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-bold">Thomas Leroy</h4>
+                            <p class="text-gray-500 text-sm">Première visite</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="flex space-x-1 text-yellow-400 mr-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="text-gray-500 text-sm">15/05/2023</div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        "Nous commandons chez Pizza Deluxe toutes les semaines. La qualité est toujours au rendez-vous. Mention spéciale pour la Quattro Formaggi qui est divine !"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="./assets/user.jpeg" 
+                             alt="Client" 
+                             class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-bold">Émilie Dubois</h4>
+                            <p class="text-gray-500 text-sm">Fidèle client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        <span class="text-yellow-400">CONTACTEZ</span>-NOUS
+                    </h2>
+                    <p class="text-gray-300 mb-8">
+                        Vous avez des questions ou souhaitez passer une commande spéciale ? N'hésitez pas à nous contacter par téléphone, email ou via notre formulaire.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-yellow-400 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Adresse</h4>
+                                <p class="text-gray-300">123 Rue de la Pizza, 75000 Paris</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt text-yellow-400 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Téléphone</h4>
+                                <p class="text-gray-300">01 23 45 67 89</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-yellow-400 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <p class="text-gray-300">contact@pizzadeluxe.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-yellow-400 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Horaires</h4>
+                                <p class="text-gray-300">Lundi-Dimanche: 11h-23h</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-black transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-black transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-black transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form class="bg-gray-900 p-8 rounded-lg">
+                        <h3 class="text-xl font-bold mb-6">Envoyez-nous un message</h3>
+                        
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-300 mb-2">Nom complet</label>
+                            <input type="text" id="name" 
+                                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:border-yellow-400">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" 
+                                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:border-yellow-400">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="phone" class="block text-gray-300 mb-2">Téléphone</label>
+                            <input type="tel" id="phone" 
+                                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:border-yellow-400">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">Message</label>
+                            <textarea id="message" rows="4" 
+                                      class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:border-yellow-400"></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-yellow-400 text-black py-3 rounded font-bold hover:bg-yellow-500 transition">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-12 bg-yellow-400 text-black">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">ABONNEZ-VOUS À NOTRE NEWSLETTER</h2>
+            <p class="mb-6 max-w-2xl mx-auto">Recevez nos offres spéciales et nouveautés directement dans votre boîte mail.</p>
+            
+            <form class="flex flex-col sm:flex-row max-w-md mx-auto sm:max-w-xl">
+                <input type="email" placeholder="Votre email" 
+                       class="flex-grow px-4 py-3 rounded-l sm:rounded-r-none sm:rounded-l mb-2 sm:mb-0 focus:outline-none">
+                <button type="submit" 
+                        class="bg-black text-yellow-400 px-6 py-3 rounded-r sm:rounded-l-none sm:rounded-r font-bold hover:bg-gray-800 transition">
+                    S'abonner
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-pizza-slice text-yellow-400 text-2xl"></i>
+                        <h3 class="text-xl font-bold text-white">PIZZA DELUXE</h3>
+                    </div>
+                    <p class="mb-4 max-w-xs">
+                        Des pizzas artisanales préparées avec passion et des ingrédients de qualité supérieure.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-tripadvisor"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Liens rapides</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="hover:text-yellow-400 transition">Accueil</a></li>
+                            <li><a href="#menu" class="hover:text-yellow-400 transition">Menu</a></li>
+                            <li><a href="#about" class="hover:text-yellow-400 transition">À propos</a></li>
+                            <li><a href="#contact" class="hover:text-yellow-400 transition">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Pizzas</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="hover:text-yellow-400 transition">Margherita</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Pepperoni</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Végétarienne</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Quattro Formaggi</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Informations</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="hover:text-yellow-400 transition">FAQ</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Livraison</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Paiement</a></li>
+                            <li><a href="#" class="hover:text-yellow-400 transition">Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>&copy; 2025 Pizza Deluxe. Github:RedaZAL</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="secript.js"> </script>
+</body>
+</html>
